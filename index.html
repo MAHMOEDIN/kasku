@@ -65,12 +65,20 @@
     padding-bottom: 84px;
   }
 
+  .err-banner {
+    background: #FEE2E2;
+    color: #991B1B;
+    font-size: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #FCA5A5;
+    word-break: break-word;
+  }
+
   .topbar {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--bg);
     padding: 16px 20px 12px;
     display: flex;
     align-items: center;
@@ -285,8 +293,7 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: 480px;
-    background: color-mix(in srgb, var(--surface) 95%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--surface);
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -329,7 +336,6 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(2px);
     z-index: 50;
     display: flex;
     align-items: flex-end;
@@ -406,9 +412,9 @@
     width: 100%;
     padding: 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid color-mix(in srgb, var(--expense) 35%, transparent);
-    background: color-mix(in srgb, var(--expense) 10%, transparent);
-    color: var(--expense);
+    border: 1px solid #FCA5A5;
+    background: #FEF2F2;
+    color: #DC2626;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -441,15 +447,16 @@
 </head>
 <body>
 <div class="app">
+  <div id="errBanner" class="err-banner hidden"></div>
   <header class="topbar">
     <div class="topbar-title" id="pageTitle">Kasku</div>
     <div class="topbar-actions">
-      <button class="icon-btn" id="toggleThemeBtn" title="Ganti tema" aria-label="Ganti tema">
-        <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="icon-btn" id="toggleThemeBtn" title="Ganti tema" aria-label="Ganti tema">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <button class="icon-btn" id="toggleHideBtn" title="Sembunyikan saldo" aria-label="Sembunyikan saldo">
+      <button type="button" class="icon-btn" id="toggleHideBtn" title="Sembunyikan saldo" aria-label="Sembunyikan saldo">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
           <circle cx="12" cy="12" r="3"/>
@@ -479,7 +486,7 @@
 
     <div class="section-head">
       <div class="section-title">Transaksi Terbaru</div>
-      <button class="section-link" data-nav="tx">Lihat semua</button>
+      <button type="button" class="section-link" data-nav="tx">Lihat semua</button>
     </div>
     <section class="card" id="recentTxList"></section>
   </main>
@@ -487,10 +494,10 @@
   <main class="content hidden" id="viewTx">
     <input type="text" class="input" id="searchInput" placeholder="Cari catatan atau kategori...">
     <div class="filter-row" id="typeFilters">
-      <button class="chip active" data-filter="all">Semua</button>
-      <button class="chip" data-filter="expense">Pengeluaran</button>
-      <button class="chip" data-filter="income">Pemasukan</button>
-      <button class="chip" data-filter="transfer">Transfer</button>
+      <button type="button" class="chip active" data-filter="all">Semua</button>
+      <button type="button" class="chip" data-filter="expense">Pengeluaran</button>
+      <button type="button" class="chip" data-filter="income">Pemasukan</button>
+      <button type="button" class="chip" data-filter="transfer">Transfer</button>
     </div>
     <section class="card" id="allTxList"></section>
   </main>
@@ -522,13 +529,13 @@
   <main class="content hidden" id="viewMore">
     <div class="section-head">
       <div class="section-title">Dompet</div>
-      <button class="section-link" id="openWalletModalBtn">+ Tambah</button>
+      <button type="button" class="section-link" id="openWalletModalBtn">+ Tambah</button>
     </div>
     <section class="card" id="walletList"></section>
 
     <div class="section-head">
       <div class="section-title">Utang & Piutang</div>
-      <button class="section-link" id="openDebtModalBtn">+ Tambah</button>
+      <button type="button" class="section-link" id="openDebtModalBtn">+ Tambah</button>
     </div>
     <section class="card" id="debtList"></section>
 
@@ -536,8 +543,8 @@
       <div class="section-title">Data & Cadangan</div>
     </div>
     <section class="card" style="padding:16px; display:flex; flex-direction:column; gap:8px;">
-      <button class="btn-outline" id="exportCsvBtn">Ekspor CSV (Excel)</button>
-      <button class="btn-outline" id="exportJsonBtn">Backup Data (JSON)</button>
+      <button type="button" class="btn-outline" id="exportCsvBtn">Ekspor CSV (Excel)</button>
+      <button type="button" class="btn-outline" id="exportJsonBtn">Backup Data (JSON)</button>
       <label class="btn-outline" style="text-align:center; cursor:pointer;">
         Restore Data (JSON)
         <input type="file" id="importJsonInput" accept="application/json" class="hidden">
@@ -547,22 +554,22 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-nav="home">
+    <button type="button" class="nav-btn active" data-nav="home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Beranda</span>
     </button>
-    <button class="nav-btn" data-nav="tx">
+    <button type="button" class="nav-btn" data-nav="tx">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       <span>Transaksi</span>
     </button>
-    <button class="fab-btn" id="openAddBtn" aria-label="Tambah transaksi">
+    <button type="button" class="fab-btn" id="openAddBtn" aria-label="Tambah transaksi">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </button>
-    <button class="nav-btn" data-nav="stats">
+    <button type="button" class="nav-btn" data-nav="stats">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
       <span>Analisis</span>
     </button>
-    <button class="nav-btn" data-nav="more">
+    <button type="button" class="nav-btn" data-nav="more">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
       <span>Lainnya</span>
     </button>
@@ -574,7 +581,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title" id="modalTitle">Catat Transaksi</div>
-      <button class="section-link" id="closeModalBtn">Tutup</button>
+      <button type="button" class="section-link" id="closeModalBtn">Tutup</button>
     </div>
 
     <div class="seg" id="typeSeg">
@@ -619,7 +626,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title">Tambah Dompet</div>
-      <button class="section-link" id="closeWalletModalBtn">Tutup</button>
+      <button type="button" class="section-link" id="closeWalletModalBtn">Tutup</button>
     </div>
     <form id="walletForm">
       <div class="field">
@@ -640,7 +647,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title">Catat Utang / Piutang</div>
-      <button class="section-link" id="closeDebtModalBtn">Tutup</button>
+      <button type="button" class="section-link" id="closeDebtModalBtn">Tutup</button>
     </div>
     <div class="seg seg-2" id="debtTypeSeg">
       <button type="button" data-dtype="hutang" class="active">Utang Saya</button>
@@ -665,475 +672,523 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "kasku_pro_data_v1";
-  const THEME_KEY = "kasku_theme_v4";
-
-  const DEFAULT_DATA = {
-    wallets: [
-      { id: "w_tunai", name: "Tunai", initialBalance: 0 },
-      { id: "w_bank", name: "Bank / QRIS", initialBalance: 0 }
-    ],
-    categories: {
-      expense: ["Makan & Minum", "Transportasi", "Tagihan", "Belanja", "Lainnya"],
-      income: ["Gaji", "Usaha", "Bonus", "Lainnya"]
-    },
-    transactions: [],
-    debts: []
+  window.onerror = function (msg, url, line) {
+    var b = document.getElementById("errBanner");
+    if (b) {
+      b.textContent = "Error: " + msg + " (baris " + line + ")";
+      b.classList.remove("hidden");
+    }
   };
 
-  let state = loadState();
-  let hideBalance = false;
-  let txFilter = "all";
-  let modalType = "expense";
-  let debtType = "hutang";
-  let editingId = null;
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(DEFAULT_DATA);
-      const p = JSON.parse(raw);
-      return {
-        wallets: Array.isArray(p.wallets) && p.wallets.length ? p.wallets : structuredClone(DEFAULT_DATA.wallets),
-        categories: p.categories && p.categories.expense && p.categories.income ? p.categories : structuredClone(DEFAULT_DATA.categories),
-        transactions: Array.isArray(p.transactions) ? p.transactions : [],
-        debts: Array.isArray(p.debts) ? p.debts : []
-      };
-    } catch {
-      return structuredClone(DEFAULT_DATA);
-    }
+  function safeGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
   }
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
   }
 
-  function applyTheme(t) {
-    document.documentElement.setAttribute("data-theme", t);
-    localStorage.setItem(THEME_KEY, t);
-    document.getElementById("themeColorMeta").setAttribute("content", t === "dark" ? "#090A0C" : "#FFFFFF");
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
   }
 
-  applyTheme(localStorage.getItem(THEME_KEY) || "light");
+  document.addEventListener("DOMContentLoaded", function () {
+    var STORAGE_KEY = "kasku_pro_data_v1";
+    var THEME_KEY = "kasku_theme_v4";
 
-  function esc(str) {
-    return String(str ?? "").replace(/[&<>"']/g, s => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[s]));
-  }
+    var DEFAULT_DATA = {
+      wallets: [
+        { id: "w_tunai", name: "Tunai", initialBalance: 0 },
+        { id: "w_bank", name: "Bank / QRIS", initialBalance: 0 }
+      ],
+      categories: {
+        expense: ["Makan & Minum", "Transportasi", "Tagihan", "Belanja", "Lainnya"],
+        income: ["Gaji", "Usaha", "Bonus", "Lainnya"]
+      },
+      transactions: [],
+      debts: []
+    };
 
-  function todayISO() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
+    var state = loadState();
+    var hideBalance = false;
+    var txFilter = "all";
+    var modalType = "expense";
+    var debtType = "hutang";
+    var editingId = null;
 
-  function currentMonthKey() {
-    return todayISO().slice(0, 7);
-  }
-
-  function formatMonthLabel(ym) {
-    const [y, m] = ym.split("-").map(Number);
-    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-    return `${months[m - 1]} ${y}`;
-  }
-
-  function formatDateHeading(iso) {
-    if (iso === todayISO()) return "Hari Ini";
-    const y = new Date();
-    y.setDate(y.getDate() - 1);
-    const yIso = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`;
-    if (iso === yIso) return "Kemarin";
-    return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-  }
-
-  function formatRp(num) {
-    if (hideBalance) return "Rp ••••••";
-    const sign = num < 0 ? "-" : "";
-    return `${sign}Rp ${Math.abs(Math.round(num)).toLocaleString("id-ID")}`;
-  }
-
-  function formatDigits(str) {
-    const d = String(str).replace(/\D/g, "");
-    return d ? Number(d).toLocaleString("id-ID") : "";
-  }
-
-  function parseDigits(str) {
-    return Number(String(str).replace(/\D/g, "")) || 0;
-  }
-
-  function walletName(id) {
-    const w = state.wallets.find(x => x.id === id);
-    return w ? w.name : "Dompet";
-  }
-
-  function computeWalletBalance(walletId) {
-    const w = state.wallets.find(x => x.id === walletId);
-    let total = w ? Number(w.initialBalance || 0) : 0;
-    for (const tx of state.transactions) {
-      if (tx.type === "transfer") {
-        if (tx.walletId === walletId) total -= Number(tx.amount);
-        if (tx.toWalletId === walletId) total += Number(tx.amount);
-      } else if (tx.walletId === walletId) {
-        total += tx.type === "income" ? Number(tx.amount) : -Number(tx.amount);
-      }
-    }
-    return total;
-  }
-
-  function renderTxGroups(container, list) {
-    if (!list.length) {
-      container.innerHTML = `<div class="empty">Belum ada transaksi tercatat.</div>`;
-      return;
-    }
-    const groups = {};
-    for (const tx of list) {
-      const k = tx.date || todayISO();
-      if (!groups[k]) groups[k] = [];
-      groups[k].push(tx);
-    }
-    const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-    let html = "";
-    for (const d of dates) {
-      html += `<div class="group-date">${esc(formatDateHeading(d))}</div>`;
-      for (const tx of groups[d]) {
-        const isTf = tx.type === "transfer";
-        const isInc = tx.type === "income";
-        const initial = isTf ? "⇄" : esc((tx.category || "?").charAt(0).toUpperCase());
-        const title = isTf ? esc(tx.note || `Transfer`) : esc(tx.note || tx.category);
-        const sub = isTf
-          ? esc(`${walletName(tx.walletId)} → ${walletName(tx.toWalletId)}`)
-          : esc(`${tx.category} · ${walletName(tx.walletId)}`);
-        const amt = isTf ? formatRp(tx.amount) : `${isInc ? "+" : "-"}${formatRp(tx.amount)}`;
-        const cls = isTf ? "tf" : isInc ? "in" : "out";
-        html += `
-          <div class="tx-row" data-edit="${esc(tx.id)}">
-            <div class="tx-icon">${initial}</div>
-            <div class="tx-info">
-              <div class="tx-title">${title}</div>
-              <div class="tx-meta">${sub}</div>
-            </div>
-            <div class="tx-amount tabular ${cls}">${amt}</div>
-          </div>
-        `;
-      }
-    }
-    container.innerHTML = html;
-    container.querySelectorAll("[data-edit]").forEach(el => {
-      el.addEventListener("click", () => openModal(el.dataset.edit));
-    });
-  }
-
-  function renderAll() {
-    const ym = currentMonthKey();
-    const totalBal = state.wallets.reduce((sum, w) => sum + computeWalletBalance(w.id), 0);
-    let mIn = 0;
-    let mOut = 0;
-    const catMap = {};
-
-    for (const tx of state.transactions) {
-      if ((tx.date || "").startsWith(ym) && tx.type !== "transfer") {
-        if (tx.type === "income") {
-          mIn += Number(tx.amount);
-        } else {
-          mOut += Number(tx.amount);
-          catMap[tx.category] = (catMap[tx.category] || 0) + Number(tx.amount);
-        }
+    function loadState() {
+      try {
+        var raw = safeGet(STORAGE_KEY);
+        if (!raw) return clone(DEFAULT_DATA);
+        var p = JSON.parse(raw);
+        return {
+          wallets: Array.isArray(p.wallets) && p.wallets.length ? p.wallets : clone(DEFAULT_DATA.wallets),
+          categories: p.categories && p.categories.expense && p.categories.income ? p.categories : clone(DEFAULT_DATA.categories),
+          transactions: Array.isArray(p.transactions) ? p.transactions : [],
+          debts: Array.isArray(p.debts) ? p.debts : []
+        };
+      } catch (e) {
+        return clone(DEFAULT_DATA);
       }
     }
 
-    document.getElementById("currentMonthLabel").textContent = formatMonthLabel(ym);
-    document.getElementById("statsMonthLabel").textContent = formatMonthLabel(ym);
-    document.getElementById("totalBalance").textContent = formatRp(totalBal);
-    document.getElementById("monthIncome").textContent = formatRp(mIn);
-    document.getElementById("monthExpense").textContent = formatRp(mOut);
-
-    document.getElementById("statsTotalExpense").textContent = formatRp(mOut);
-    document.getElementById("statsIncome").textContent = formatRp(mIn);
-    document.getElementById("statsNet").textContent = formatRp(mIn - mOut);
-
-    const sorted = [...state.transactions].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
-    renderTxGroups(document.getElementById("recentTxList"), sorted.slice(0, 6));
-
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const filtered = sorted.filter(tx => {
-      if (txFilter !== "all" && tx.type !== txFilter) return false;
-      if (q && !(tx.category || "").toLowerCase().includes(q) && !(tx.note || "").toLowerCase().includes(q)) return false;
-      return true;
-    });
-    renderTxGroups(document.getElementById("allTxList"), filtered);
-
-    const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
-    const catEl = document.getElementById("categoryBreakdown");
-    if (!cats.length) {
-      catEl.innerHTML = `<div class="empty">Belum ada pengeluaran bulan ini.</div>`;
-    } else {
-      catEl.innerHTML = cats.map(([name, val]) => {
-        const pct = mOut ? Math.round((val / mOut) * 100) : 0;
-        return `
-          <div class="stat-row" style="flex-direction:column; align-items:stretch;">
-            <div style="display:flex; justify-content:space-between; font-size:14px;">
-              <span style="font-weight:600;">${esc(name)}</span>
-              <span class="tabular" style="color:var(--text-muted);">${formatRp(val)} (${pct}%)</span>
-            </div>
-            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join("");
+    function saveState() {
+      safeSet(STORAGE_KEY, JSON.stringify(state));
     }
 
-    document.getElementById("walletList").innerHTML = state.wallets.map(w => `
-      <div class="wallet-row">
-        <span style="font-size:14px; font-weight:600;">${esc(w.name)}</span>
-        <span class="tabular" style="font-size:14px; font-weight:600;">${formatRp(computeWalletBalance(w.id))}</span>
-      </div>
-    `).join("");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      safeSet(THEME_KEY, t);
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", t === "dark" ? "#090A0C" : "#FFFFFF");
+    }
 
-    const dEl = document.getElementById("debtList");
-    if (!state.debts.length) {
-      dEl.innerHTML = `<div class="empty">Tidak ada catatan utang/piutang.</div>`;
-    } else {
-      dEl.innerHTML = state.debts.map(d => `
-        <div class="wallet-row">
-          <div>
-            <div style="font-size:14px; font-weight:600;">${esc(d.person)} <span style="font-size:11px; color:var(--text-muted); font-weight:500;">(${d.type === "hutang" ? "Utang" : "Piutang"})</span></div>
-            ${d.note ? `<div style="font-size:12px; color:var(--text-muted);">${esc(d.note)}</div>` : ""}
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="tabular" style="font-size:14px; font-weight:600; color:${d.type === "hutang" ? "var(--expense)" : "var(--income)"};">${formatRp(d.amount)}</span>
-            <button class="mini-btn" data-debt-done="${esc(d.id)}">Lunas</button>
-          </div>
-        </div>
-      `).join("");
-      dEl.querySelectorAll("[data-debt-done]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.debts = state.debts.filter(x => x.id !== btn.dataset.debtDone);
-          saveState();
-          renderAll();
-        });
+    applyTheme(safeGet(THEME_KEY) || "light");
+
+    function esc(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, function (s) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s];
       });
     }
-  }
 
-  function switchTab(tab) {
-    const titles = { home: "Kasku", tx: "Transaksi", stats: "Analisis", more: "Lainnya" };
-    document.getElementById("pageTitle").textContent = titles[tab] || "Kasku";
-    ["home", "tx", "stats", "more"].forEach(k => {
-      document.getElementById(`view${k.charAt(0).toUpperCase() + k.slice(1)}`).classList.toggle("hidden", k !== tab);
-    });
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.nav === tab);
-    });
-  }
-
-  function syncModalTypeUI() {
-    const isTf = modalType === "transfer";
-    document.getElementById("catField").classList.toggle("hidden", isTf);
-    document.getElementById("toWalletField").classList.toggle("hidden", !isTf);
-    document.getElementById("walletLabel").textContent = isTf ? "Dari Dompet" : "Dompet";
-    document.querySelectorAll("#typeSeg button").forEach(b => {
-      b.classList.toggle("active", b.dataset.type === modalType);
-    });
-  }
-
-  function populateSelects(selectedCat, selectedWallet, selectedToWallet) {
-    if (modalType !== "transfer") {
-      const catSel = document.getElementById("txCategory");
-      const list = [...(state.categories[modalType] || [])];
-      if (selectedCat && !list.includes(selectedCat)) list.unshift(selectedCat);
-      catSel.innerHTML = list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      if (selectedCat) catSel.value = selectedCat;
+    function todayISO() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-    const wOpts = state.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("");
-    const wSel = document.getElementById("txWallet");
-    const toSel = document.getElementById("txToWallet");
-    wSel.innerHTML = wOpts;
-    toSel.innerHTML = wOpts;
-    if (selectedWallet) wSel.value = selectedWallet;
-    if (selectedToWallet) toSel.value = selectedToWallet;
-    else if (state.wallets[1]) toSel.value = state.wallets[1].id;
-  }
 
-  function openModal(id = null) {
-    editingId = id;
-    const delBtn = document.getElementById("deleteTxBtn");
-    if (id) {
-      const tx = state.transactions.find(x => x.id === id);
-      if (!tx) return;
-      modalType = tx.type;
-      document.getElementById("modalTitle").textContent = "Edit Transaksi";
-      document.getElementById("txAmount").value = formatDigits(String(tx.amount));
-      document.getElementById("txDate").value = tx.date || todayISO();
-      document.getElementById("txNote").value = tx.note || "";
-      populateSelects(tx.category, tx.walletId, tx.toWalletId);
-      delBtn.classList.remove("hidden");
-    } else {
-      modalType = "expense";
-      document.getElementById("modalTitle").textContent = "Catat Transaksi";
-      document.getElementById("txAmount").value = "";
-      document.getElementById("txDate").value = todayISO();
-      document.getElementById("txNote").value = "";
-      populateSelects(null, state.wallets[0]?.id, state.wallets[1]?.id);
-      delBtn.classList.add("hidden");
+    function currentMonthKey() {
+      return todayISO().slice(0, 7);
     }
-    syncModalTypeUI();
-    document.getElementById("txModal").classList.remove("hidden");
-  }
 
-  function closeModal() {
-    document.getElementById("txModal").classList.add("hidden");
-    editingId = null;
-  }
-
-  document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.nav)));
-  document.getElementById("toggleThemeBtn").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(cur === "dark" ? "light" : "dark");
-  });
-  document.getElementById("toggleHideBtn").addEventListener("click", () => { hideBalance = !hideBalance; renderAll(); });
-  document.getElementById("searchInput").addEventListener("input", renderAll);
-  document.querySelectorAll("#typeFilters .chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      txFilter = chip.dataset.filter;
-      document.querySelectorAll("#typeFilters .chip").forEach(c => c.classList.toggle("active", c === chip));
-      renderAll();
-    });
-  });
-
-  document.getElementById("openAddBtn").addEventListener("click", () => openModal());
-  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-  document.getElementById("txModal").addEventListener("click", e => { if (e.target.id === "txModal") closeModal(); });
-  document.querySelectorAll("#typeSeg button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      modalType = btn.dataset.type;
-      syncModalTypeUI();
-      populateSelects(null, document.getElementById("txWallet").value, document.getElementById("txToWallet").value);
-    });
-  });
-
-  ["txAmount", "walletInitInput", "debtAmountInput"].forEach(id => {
-    document.getElementById(id).addEventListener("input", e => { e.target.value = formatDigits(e.target.value); });
-  });
-
-  document.getElementById("txForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const amount = parseDigits(document.getElementById("txAmount").value);
-    if (amount <= 0) return;
-    const wId = document.getElementById("txWallet").value;
-    const toWId = document.getElementById("txToWallet").value;
-    if (modalType === "transfer" && wId === toWId) return;
-
-    const payload = {
-      id: editingId || "tx_" + Date.now(),
-      type: modalType,
-      amount,
-      category: modalType === "transfer" ? "Transfer" : document.getElementById("txCategory").value,
-      walletId: wId,
-      toWalletId: modalType === "transfer" ? toWId : null,
-      date: document.getElementById("txDate").value,
-      note: document.getElementById("txNote").value.trim(),
-      createdAt: Date.now()
-    };
-
-    if (editingId) {
-      const idx = state.transactions.findIndex(x => x.id === editingId);
-      if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...payload };
-    } else {
-      state.transactions.push(payload);
+    function formatMonthLabel(ym) {
+      var parts = ym.split("-");
+      var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      return months[Number(parts[1]) - 1] + " " + parts[0];
     }
-    saveState();
-    renderAll();
-    closeModal();
-  });
 
-  document.getElementById("deleteTxBtn").addEventListener("click", () => {
-    if (!editingId) return;
-    state.transactions = state.transactions.filter(x => x.id !== editingId);
-    saveState();
-    renderAll();
-    closeModal();
-  });
-
-  document.getElementById("openWalletModalBtn").addEventListener("click", () => document.getElementById("walletModal").classList.remove("hidden"));
-  document.getElementById("closeWalletModalBtn").addEventListener("click", () => document.getElementById("walletModal").classList.add("hidden"));
-  document.getElementById("walletForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("walletNameInput").value.trim();
-    if (!name) return;
-    state.wallets.push({ id: "w_" + Date.now(), name, initialBalance: parseDigits(document.getElementById("walletInitInput").value) });
-    saveState();
-    renderAll();
-    e.target.reset();
-    document.getElementById("walletModal").classList.add("hidden");
-  });
-
-  document.getElementById("openDebtModalBtn").addEventListener("click", () => document.getElementById("debtModal").classList.remove("hidden"));
-  document.getElementById("closeDebtModalBtn").addEventListener("click", () => document.getElementById("debtModal").classList.add("hidden"));
-  document.querySelectorAll("#debtTypeSeg button").forEach(b => {
-    b.addEventListener("click", () => {
-      debtType = b.dataset.dtype;
-      document.querySelectorAll("#debtTypeSeg button").forEach(x => x.classList.toggle("active", x === b));
-    });
-  });
-  document.getElementById("debtForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const person = document.getElementById("debtPersonInput").value.trim();
-    const amount = parseDigits(document.getElementById("debtAmountInput").value);
-    if (!person || amount <= 0) return;
-    state.debts.push({ id: "d_" + Date.now(), type: debtType, person, amount, note: document.getElementById("debtNoteInput").value.trim() });
-    saveState();
-    renderAll();
-    e.target.reset();
-    document.getElementById("debtModal").classList.add("hidden");
-  });
-
-  document.getElementById("exportCsvBtn").addEventListener("click", () => {
-    const rows = [["Tanggal", "Tipe", "Kategori", "Dompet", "Ke Dompet", "Nominal", "Catatan"]];
-    for (const tx of state.transactions) {
-      rows.push([tx.date, tx.type, tx.category, walletName(tx.walletId), tx.toWalletId ? walletName(tx.toWalletId) : "", tx.amount, `"${String(tx.note || "").replace(/"/g, '""')}"`]);
+    function formatDateHeading(iso) {
+      if (iso === todayISO()) return "Hari Ini";
+      var y = new Date();
+      y.setDate(y.getDate() - 1);
+      var yIso = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+      if (iso === yIso) return "Kemarin";
+      return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
     }
-    const blob = new Blob([rows.map(r => r.join(",")).join("
-")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `kasku-${todayISO()}.csv`;
-    a.click();
-  });
 
-  document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `kasku-backup-${todayISO()}.json`;
-    a.click();
-  });
+    function formatRp(num) {
+      if (hideBalance) return "Rp ••••••";
+      var sign = num < 0 ? "-" : "";
+      return sign + "Rp " + Math.abs(Math.round(num)).toLocaleString("id-ID");
+    }
 
-  document.getElementById("importJsonInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        if (Array.isArray(parsed.transactions)) {
-          state = {
-            wallets: Array.isArray(parsed.wallets) && parsed.wallets.length ? parsed.wallets : structuredClone(DEFAULT_DATA.wallets),
-            categories: parsed.categories || structuredClone(DEFAULT_DATA.categories),
-            transactions: parsed.transactions,
-            debts: Array.isArray(parsed.debts) ? parsed.debts : []
-          };
-          saveState();
-          renderAll();
+    function formatDigits(str) {
+      var d = String(str).replace(/\D/g, "");
+      return d ? Number(d).toLocaleString("id-ID") : "";
+    }
+
+    function parseDigits(str) {
+      return Number(String(str).replace(/\D/g, "")) || 0;
+    }
+
+    function walletName(id) {
+      var w = state.wallets.find(function (x) { return x.id === id; });
+      return w ? w.name : "Dompet";
+    }
+
+    function computeWalletBalance(walletId) {
+      var w = state.wallets.find(function (x) { return x.id === walletId; });
+      var total = w ? Number(w.initialBalance || 0) : 0;
+      for (var i = 0; i < state.transactions.length; i++) {
+        var tx = state.transactions[i];
+        if (tx.type === "transfer") {
+          if (tx.walletId === walletId) total -= Number(tx.amount);
+          if (tx.toWalletId === walletId) total += Number(tx.amount);
+        } else if (tx.walletId === walletId) {
+          total += tx.type === "income" ? Number(tx.amount) : -Number(tx.amount);
         }
-      } catch {}
+      }
+      return total;
+    }
+
+    function renderTxGroups(container, list) {
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">Belum ada transaksi tercatat.</div>';
+        return;
+      }
+      var groups = {};
+      for (var i = 0; i < list.length; i++) {
+        var tx = list[i];
+        var k = tx.date || todayISO();
+        if (!groups[k]) groups[k] = [];
+        groups[k].push(tx);
+      }
+      var dates = Object.keys(groups).sort(function (a, b) { return b.localeCompare(a); });
+      var html = "";
+      for (var dIdx = 0; dIdx < dates.length; dIdx++) {
+        var d = dates[dIdx];
+        html += '<div class="group-date">' + esc(formatDateHeading(d)) + '</div>';
+        var arr = groups[d];
+        for (var j = 0; j < arr.length; j++) {
+          var item = arr[j];
+          var isTf = item.type === "transfer";
+          var isInc = item.type === "income";
+          var initial = isTf ? "⇄" : esc((item.category || "?").charAt(0).toUpperCase());
+          var title = isTf ? esc(item.note || "Transfer") : esc(item.note || item.category);
+          var sub = isTf
+            ? esc(walletName(item.walletId) + " → " + walletName(item.toWalletId))
+            : esc(item.category + " · " + walletName(item.walletId));
+          var amt = isTf ? formatRp(item.amount) : (isInc ? "+" : "-") + formatRp(item.amount);
+          var cls = isTf ? "tf" : isInc ? "in" : "out";
+          html += '<div class="tx-row" data-edit="' + esc(item.id) + '">' +
+            '<div class="tx-icon">' + initial + '</div>' +
+            '<div class="tx-info"><div class="tx-title">' + title + '</div><div class="tx-meta">' + sub + '</div></div>' +
+            '<div class="tx-amount tabular ' + cls + '">' + amt + '</div></div>';
+        }
+      }
+      container.innerHTML = html;
+      container.querySelectorAll("[data-edit]").forEach(function (el) {
+        el.onclick = function () { openModal(el.getAttribute("data-edit")); };
+      });
+    }
+
+    function renderAll() {
+      var ym = currentMonthKey();
+      var totalBal = state.wallets.reduce(function (sum, w) { return sum + computeWalletBalance(w.id); }, 0);
+      var mIn = 0;
+      var mOut = 0;
+      var catMap = {};
+
+      for (var i = 0; i < state.transactions.length; i++) {
+        var tx = state.transactions[i];
+        if ((tx.date || "").indexOf(ym) === 0 && tx.type !== "transfer") {
+          if (tx.type === "income") {
+            mIn += Number(tx.amount);
+          } else {
+            mOut += Number(tx.amount);
+            catMap[tx.category] = (catMap[tx.category] || 0) + Number(tx.amount);
+          }
+        }
+      }
+
+      document.getElementById("currentMonthLabel").textContent = formatMonthLabel(ym);
+      document.getElementById("statsMonthLabel").textContent = formatMonthLabel(ym);
+      document.getElementById("totalBalance").textContent = formatRp(totalBal);
+      document.getElementById("monthIncome").textContent = formatRp(mIn);
+      document.getElementById("monthExpense").textContent = formatRp(mOut);
+
+      document.getElementById("statsTotalExpense").textContent = formatRp(mOut);
+      document.getElementById("statsIncome").textContent = formatRp(mIn);
+      document.getElementById("statsNet").textContent = formatRp(mIn - mOut);
+
+      var sorted = state.transactions.slice().sort(function (a, b) {
+        return (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0);
+      });
+      renderTxGroups(document.getElementById("recentTxList"), sorted.slice(0, 6));
+
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var filtered = sorted.filter(function (item) {
+        if (txFilter !== "all" && item.type !== txFilter) return false;
+        if (q && (item.category || "").toLowerCase().indexOf(q) === -1 && (item.note || "").toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      renderTxGroups(document.getElementById("allTxList"), filtered);
+
+      var cats = Object.entries(catMap).sort(function (a, b) { return b[1] - a[1]; });
+      var catEl = document.getElementById("categoryBreakdown");
+      if (!cats.length) {
+        catEl.innerHTML = '<div class="empty">Belum ada pengeluaran bulan ini.</div>';
+      } else {
+        catEl.innerHTML = cats.map(function (entry) {
+          var name = entry[0];
+          var val = entry[1];
+          var pct = mOut ? Math.round((val / mOut) * 100) : 0;
+          return '<div class="stat-row" style="flex-direction:column; align-items:stretch;">' +
+            '<div style="display:flex; justify-content:space-between; font-size:14px;">' +
+            '<span style="font-weight:600;">' + esc(name) + '</span>' +
+            '<span class="tabular" style="color:var(--text-muted);">' + formatRp(val) + ' (' + pct + '%)</span></div>' +
+            '<div class="stat-bar-bg"><div class="stat-bar-fill" style="width:' + pct + '%"></div></div></div>';
+        }).join("");
+      }
+
+      document.getElementById("walletList").innerHTML = state.wallets.map(function (w) {
+        return '<div class="wallet-row"><span style="font-size:14px; font-weight:600;">' + esc(w.name) + '</span>' +
+          '<span class="tabular" style="font-size:14px; font-weight:600;">' + formatRp(computeWalletBalance(w.id)) + '</span></div>';
+      }).join("");
+
+      var dEl = document.getElementById("debtList");
+      if (!state.debts.length) {
+        dEl.innerHTML = '<div class="empty">Tidak ada catatan utang/piutang.</div>';
+      } else {
+        dEl.innerHTML = state.debts.map(function (d) {
+          var lbl = d.type === "hutang" ? "Utang" : "Piutang";
+          var col = d.type === "hutang" ? "var(--expense)" : "var(--income)";
+          return '<div class="wallet-row"><div><div style="font-size:14px; font-weight:600;">' + esc(d.person) +
+            ' <span style="font-size:11px; color:var(--text-muted); font-weight:500;">(' + lbl + ')</span></div>' +
+            (d.note ? '<div style="font-size:12px; color:var(--text-muted);">' + esc(d.note) + '</div>' : '') +
+            '</div><div style="display:flex; align-items:center; gap:8px;">' +
+            '<span class="tabular" style="font-size:14px; font-weight:600; color:' + col + ';">' + formatRp(d.amount) + '</span>' +
+            '<button type="button" class="mini-btn" data-debt-done="' + esc(d.id) + '">Lunas</button></div></div>';
+        }).join("");
+        dEl.querySelectorAll("[data-debt-done]").forEach(function (btn) {
+          btn.onclick = function () {
+            var target = btn.getAttribute("data-debt-done");
+            state.debts = state.debts.filter(function (x) { return x.id !== target; });
+            saveState();
+            renderAll();
+          };
+        });
+      }
+    }
+
+    function switchTab(tab) {
+      var titles = { home: "Kasku", tx: "Transaksi", stats: "Analisis", more: "Lainnya" };
+      document.getElementById("pageTitle").textContent = titles[tab] || "Kasku";
+      ["home", "tx", "stats", "more"].forEach(function (k) {
+        var id = "view" + k.charAt(0).toUpperCase() + k.slice(1);
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", k !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-nav") === tab);
+      });
+    }
+
+    function syncModalTypeUI() {
+      var isTf = modalType === "transfer";
+      document.getElementById("catField").classList.toggle("hidden", isTf);
+      document.getElementById("toWalletField").classList.toggle("hidden", !isTf);
+      document.getElementById("walletLabel").textContent = isTf ? "Dari Dompet" : "Dompet";
+      document.querySelectorAll("#typeSeg button").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-type") === modalType);
+      });
+    }
+
+    function populateSelects(selectedCat, selectedWallet, selectedToWallet) {
+      if (modalType !== "transfer") {
+        var catSel = document.getElementById("txCategory");
+        var list = (state.categories[modalType] || []).slice();
+        if (selectedCat && list.indexOf(selectedCat) === -1) list.unshift(selectedCat);
+        catSel.innerHTML = list.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("");
+        if (selectedCat) catSel.value = selectedCat;
+      }
+      var wOpts = state.wallets.map(function (w) { return '<option value="' + esc(w.id) + '">' + esc(w.name) + '</option>'; }).join("");
+      var wSel = document.getElementById("txWallet");
+      var toSel = document.getElementById("txToWallet");
+      wSel.innerHTML = wOpts;
+      toSel.innerHTML = wOpts;
+      if (selectedWallet) wSel.value = selectedWallet;
+      if (selectedToWallet) toSel.value = selectedToWallet;
+      else if (state.wallets[1]) toSel.value = state.wallets[1].id;
+    }
+
+    function openModal(id) {
+      editingId = id || null;
+      var delBtn = document.getElementById("deleteTxBtn");
+      if (editingId) {
+        var tx = state.transactions.find(function (x) { return x.id === editingId; });
+        if (!tx) return;
+        modalType = tx.type;
+        document.getElementById("modalTitle").textContent = "Edit Transaksi";
+        document.getElementById("txAmount").value = formatDigits(String(tx.amount));
+        document.getElementById("txDate").value = tx.date || todayISO();
+        document.getElementById("txNote").value = tx.note || "";
+        populateSelects(tx.category, tx.walletId, tx.toWalletId);
+        delBtn.classList.remove("hidden");
+      } else {
+        modalType = "expense";
+        document.getElementById("modalTitle").textContent = "Catat Transaksi";
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txDate").value = todayISO();
+        document.getElementById("txNote").value = "";
+        populateSelects(null, state.wallets[0] ? state.wallets[0].id : null, state.wallets[1] ? state.wallets[1].id : null);
+        delBtn.classList.add("hidden");
+      }
+      syncModalTypeUI();
+      document.getElementById("txModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("txModal").classList.add("hidden");
+      editingId = null;
+    }
+
+    document.querySelectorAll("[data-nav]").forEach(function (btn) {
+      btn.onclick = function () { switchTab(btn.getAttribute("data-nav")); };
+    });
+
+    document.getElementById("toggleThemeBtn").onclick = function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
     };
-    reader.readAsText(file);
+
+    document.getElementById("toggleHideBtn").onclick = function () {
+      hideBalance = !hideBalance;
+      renderAll();
+    };
+
+    document.getElementById("searchInput").oninput = renderAll;
+
+    document.querySelectorAll("#typeFilters .chip").forEach(function (chip) {
+      chip.onclick = function () {
+        txFilter = chip.getAttribute("data-filter");
+        document.querySelectorAll("#typeFilters .chip").forEach(function (c) {
+          c.classList.toggle("active", c === chip);
+        });
+        renderAll();
+      };
+    });
+
+    document.getElementById("openAddBtn").onclick = function () { openModal(null); };
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    document.getElementById("txModal").onclick = function (e) {
+      if (e.target.id === "txModal") closeModal();
+    };
+
+    document.querySelectorAll("#typeSeg button").forEach(function (btn) {
+      btn.onclick = function () {
+        modalType = btn.getAttribute("data-type");
+        syncModalTypeUI();
+        populateSelects(null, document.getElementById("txWallet").value, document.getElementById("txToWallet").value);
+      };
+    });
+
+    ["txAmount", "walletInitInput", "debtAmountInput"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.oninput = function (e) { e.target.value = formatDigits(e.target.value); };
+    });
+
+    document.getElementById("txForm").onsubmit = function (e) {
+      e.preventDefault();
+      var amount = parseDigits(document.getElementById("txAmount").value);
+      if (amount <= 0) return;
+      var wId = document.getElementById("txWallet").value;
+      var toWId = document.getElementById("txToWallet").value;
+      if (modalType === "transfer" && wId === toWId) return;
+
+      var payload = {
+        id: editingId || "tx_" + Date.now(),
+        type: modalType,
+        amount: amount,
+        category: modalType === "transfer" ? "Transfer" : document.getElementById("txCategory").value,
+        walletId: wId,
+        toWalletId: modalType === "transfer" ? toWId : null,
+        date: document.getElementById("txDate").value,
+        note: document.getElementById("txNote").value.trim(),
+        createdAt: Date.now()
+      };
+
+      if (editingId) {
+        var idx = state.transactions.findIndex(function (x) { return x.id === editingId; });
+        if (idx !== -1) state.transactions[idx] = Object.assign({}, state.transactions[idx], payload);
+      } else {
+        state.transactions.push(payload);
+      }
+      saveState();
+      renderAll();
+      closeModal();
+    };
+
+    document.getElementById("deleteTxBtn").onclick = function () {
+      if (!editingId) return;
+      state.transactions = state.transactions.filter(function (x) { return x.id !== editingId; });
+      saveState();
+      renderAll();
+      closeModal();
+    };
+
+    document.getElementById("openWalletModalBtn").onclick = function () {
+      document.getElementById("walletModal").classList.remove("hidden");
+    };
+    document.getElementById("closeWalletModalBtn").onclick = function () {
+      document.getElementById("walletModal").classList.add("hidden");
+    };
+    document.getElementById("walletForm").onsubmit = function (e) {
+      e.preventDefault();
+      var name = document.getElementById("walletNameInput").value.trim();
+      if (!name) return;
+      state.wallets.push({ id: "w_" + Date.now(), name: name, initialBalance: parseDigits(document.getElementById("walletInitInput").value) });
+      saveState();
+      renderAll();
+      e.target.reset();
+      document.getElementById("walletModal").classList.add("hidden");
+    };
+
+    document.getElementById("openDebtModalBtn").onclick = function () {
+      document.getElementById("debtModal").classList.remove("hidden");
+    };
+    document.getElementById("closeDebtModalBtn").onclick = function () {
+      document.getElementById("debtModal").classList.add("hidden");
+    };
+    document.querySelectorAll("#debtTypeSeg button").forEach(function (b) {
+      b.onclick = function () {
+        debtType = b.getAttribute("data-dtype");
+        document.querySelectorAll("#debtTypeSeg button").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+      };
+    });
+    document.getElementById("debtForm").onsubmit = function (e) {
+      e.preventDefault();
+      var person = document.getElementById("debtPersonInput").value.trim();
+      var amount = parseDigits(document.getElementById("debtAmountInput").value);
+      if (!person || amount <= 0) return;
+      state.debts.push({ id: "d_" + Date.now(), type: debtType, person: person, amount: amount, note: document.getElementById("debtNoteInput").value.trim() });
+      saveState();
+      renderAll();
+      e.target.reset();
+      document.getElementById("debtModal").classList.add("hidden");
+    };
+
+    document.getElementById("exportCsvBtn").onclick = function () {
+      var rows = [["Tanggal", "Tipe", "Kategori", "Dompet", "Ke Dompet", "Nominal", "Catatan"]];
+      for (var i = 0; i < state.transactions.length; i++) {
+        var tx = state.transactions[i];
+        rows.push([tx.date, tx.type, tx.category, walletName(tx.walletId), tx.toWalletId ? walletName(tx.toWalletId) : "", tx.amount, '"' + String(tx.note || "").replace(/"/g, '""') + '"']);
+      }
+      var blob = new Blob([rows.map(function (r) { return r.join(","); }).join("
+")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kasku-" + todayISO() + ".csv";
+      a.click();
+    };
+
+    document.getElementById("exportJsonBtn").onclick = function () {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kasku-backup-" + todayISO() + ".json";
+      a.click();
+    };
+
+    document.getElementById("importJsonInput").onchange = function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.transactions)) {
+            state = {
+              wallets: Array.isArray(parsed.wallets) && parsed.wallets.length ? parsed.wallets : clone(DEFAULT_DATA.wallets),
+              categories: parsed.categories || clone(DEFAULT_DATA.categories),
+              transactions: parsed.transactions,
+              debts: Array.isArray(parsed.debts) ? parsed.debts : []
+            };
+            saveState();
+            renderAll();
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    };
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+
+    renderAll();
   });
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-
-  renderAll();
 </script>
 </body>
 </html>

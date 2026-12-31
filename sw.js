@@ -1,16 +1,18 @@
-const CACHE_NAME = "kasku-v4";
+const CACHE_NAME = "kasku-v4-fixed";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./privacy_policy.html"];
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE_NAME).then(function (c) { return c.addAll(ASSETS); }));
   self.skipWaiting();
 });
 
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+  }));
   self.clients.claim();
 });
 
-self.addEventListener("fetch", e => {
-  e.respondWith(caches.match(e.request).then(res => res || fetch(e.request)));
+self.addEventListener("fetch", function (e) {
+  e.respondWith(caches.match(e.request).then(function (res) { return res || fetch(e.request); }));
 });
