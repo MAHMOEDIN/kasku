@@ -1,11 +1,11 @@
 {
-  "name": "Kasku - Catatan Keuangan",
-  "short_name": "Kasku",
-  "description": "Aplikasi pencatat keuangan pribadi, multi-dompet, anggaran, dan hutang/piutang yang berjalan cepat dan offline.",
+  "name": "NotaPro - Catatan Profesional",
+  "short_name": "NotaPro",
+  "description": "Aplikasi pencatatan offline-first dengan Markdown, folder, tag, backlinks, template, dan riwayat versi.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",
-  "theme_color": "#0d6efd",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "icon-192.png",
