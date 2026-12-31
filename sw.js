@@ -1,4 +1,4 @@
-const CACHE_NAME = "kasku-v4-fixed";
+const CACHE_NAME = "kasku-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./privacy_policy.html"];
 
 self.addEventListener("install", function (e) {
